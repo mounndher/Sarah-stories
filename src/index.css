@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-ink-2: #121014;
+  --color-ink-3: #1a1418;
+  --color-burgundy: #4a0f26;
+  --color-burgundy-2: #2b0a17;
+  --color-pink: #ff1f7a;
+  --color-pink-2: #ff5c9d;
+  --color-cream: #f4efe9;
+  --color-cream-muted: #b9b1ab;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --shadow-glow: 0 0 0 1px rgba(255, 31, 122, 0.35), 0 10px 40px -8px rgba(255, 31, 122, 0.55),
+    0 0 80px -20px rgba(255, 31, 122, 0.6);
+  --shadow-glow-lg: 0 0 0 1px rgba(255, 31, 122, 0.5), 0 14px 50px -8px rgba(255, 31, 122, 0.7),
+    0 0 110px -20px rgba(255, 31, 122, 0.8);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-pink);
+  color: #fff;
+}
+
+/* Italic serif accent */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-pink);
+  letter-spacing: -0.01em;
+}
+
+/* Fade-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Soft pulsing glow on main CTA */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: var(--shadow-glow);
+  }
+  50% {
+    box-shadow: var(--shadow-glow-lg);
+  }
+}
+.cta-glow {
+  animation: glow-pulse 3.2s ease-in-out infinite;
+}
+
+/* Slow float for decorative orbs */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+.float-slow {
+  animation: float 9s ease-in-out infinite;
+}
+
+/* Fine grain overlay for premium texture */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
